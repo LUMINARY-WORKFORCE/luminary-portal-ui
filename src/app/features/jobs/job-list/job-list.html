@@ -1,0 +1,19 @@
+@if (loading) {
+  <h2>Loading Jobs...</h2>
+} @else {
+  @if (jobPosts.length === 0) {
+    <h2>No Jobs Available</h2>
+  } @else {
+    <h2>Available Jobs</h2>
+    @for(job of jobPosts; track job.id) {
+      <div class="job-card">
+      <h3>{{ job.title }}</h3>
+      <p>{{ job.description }}</p>
+      <p><strong>Location:</strong> {{ job.location }}</p>
+      <p><strong>Salary:</strong> ₹{{ job.salary }}</p>
+    </div>
+    }
+
+  }
+}
+
